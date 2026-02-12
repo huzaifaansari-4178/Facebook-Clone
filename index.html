@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook Clone</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<style>
+body {
+    background: #f0f2f5;
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+/* Navbar */
+.fb-navbar {
+    background: #fff;
+    height: 60px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 0 15px;
+    position: fixed;  
+    top: 0;            
+    left: 0;
+    width: 100%;
+    z-index: 1000;     
+}
+
+.fb-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fb-logo {
+    font-size: 38px;
+    color: #1877f2;
+}
+
+.fb-search {
+    background: #f0f2f5;
+    border-radius: 50px;
+    padding: 6px 15px;
+    border: none;
+    outline: none;
+    width: 240px;
+}
+
+/* Center Icons */
+.fb-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.fb-icon {
+    font-size: 24px;
+    color: #65676b;
+    padding: 10px 40px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.fb-icon:hover {
+    background: #f0f2f5;
+    color: #1877f2;
+}
+
+/* Right Section */
+.fb-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fb-circle {
+    width: 40px;
+    height: 40px;
+    background: #e4e6eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.fb-profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.fb-layout {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;        
+    padding: 0 20px;  
+}
+
+/* Sidebar */
+.fb-sidebar {
+    width: 300px;
+    padding: 15px;
+    position: sticky;
+    top: 60px; 
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    background: #f0f2f5;
+    margin-left: -30px;
+}
+
+/* Sidebar Items */
+.fb-side-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.fb-side-item:hover {
+    background: #e4e6eb;
+}
+
+.fb-side-item.active {
+    background: #e4e6eb;
+}
+
+.fb-side-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.see-more-circle {
+    width: 36px;
+    height: 36px;
+    background: #e4e6eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fb-content {
+    flex: 1;
+    padding: 20px;
+    background: #f0f2f5;
+    max-width: 680px;
+    margin: auto;
+    margin-top: 60px; 
+}
+
+
+/* Right Sidebar */
+.fb-right-sidebar {
+    width: 340px;                 
+    padding: 15px 20px;           
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    background: #f0f2f5;
+    margin-right: 0px;         
+}
+
+.fb-contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #65676b;
+}
+
+.fb-contact-icons i {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.fb-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: 0.2s;
+}
+
+.fb-contact-item:hover {
+    background: #e4e6eb;
+}
+
+.fb-contact-item img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.fb-contact-item.online img {
+    border: 2px solid #31a24c;
+}
+
+.fb-post-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.fb-post-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fb-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.fb-post-top input {
+    flex: 1;
+    border: none;
+    background: #f0f2f5;
+    padding: 10px 15px;
+    border-radius: 50px;
+    outline: none;
+}
+
+.fb-post-actions {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.fb-post-actions div {
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.fb-post-actions div:hover {
+    background: #f0f2f5;
+}
+
+/* Stories */
+.fb-stories {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.fb-story {
+    position: relative;
+    width: 120px;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.fb-story img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fb-story span {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.create-story {
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.create-story img {
+    height: 140px;
+}
+
+.story-plus {
+    position: absolute;
+    top: 120px;
+    width: 35px;
+    height: 35px;
+    background: #1877f2;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 3px solid white;
+}
+
+/* Post Card */
+.fb-post-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.fb-post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+.fb-post-image img {
+    width: 100%;
+    display: block;
+}
+
+@media (max-width: 1200px) {
+    .fb-right-sidebar {
+        display: none; 
+    }
+}
+
+@media (max-width: 992px) {
+    .fb-search {
+        display: none; 
+    }
+
+    .fb-center {
+        gap: 20px; 
+    }
+
+    .fb-icon {
+        padding: 10px 15px;
+    }
+
+    .fb-sidebar {
+        width: 240px; 
+    }
+}
+
+
+@media (max-width: 768px) {
+    .fb-sidebar {
+        display: none; 
+    }
+
+    .fb-content {
+        max-width: 100%; 
+        padding: 10px;   
+    }
+
+    .fb-stories {
+        overflow-x: auto; 
+        padding: 5px 0;
+    }
+
+    .fb-header {
+        flex-direction: column; 
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+
+@media (max-width: 576px) {
+    .fb-center {
+        display: none; 
+    }
+
+    .fb-content {
+        padding: 5px; 
+    }
+
+    .fb-header,
+    .fb-footer {
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .fb-stories {
+        gap: 10px; 
+    }
+
+    .fb-post {
+        width: 100%; 
+        margin: 5px 0;
+    }
+
+    .fb-icon {
+        padding: 8px 12px; 
+        font-size: 14px;
+    }
+}
+</style>
+<body>
+<nav class="fb-navbar d-flex justify-content-between align-items-center">
+
+    <div class="fb-left">
+        <i class="bi bi-facebook fb-logo"></i>
+        <input type="text" class="fb-search" placeholder="Search Facebook">
+    </div>
+
+    <div class="fb-center">
+        <i class="bi bi-house-door-fill fb-icon text-primary"></i>
+        <i class="bi bi-people fb-icon"></i>
+        <i class="bi bi-play-btn fb-icon"></i>
+        <i class="bi bi-shop fb-icon"></i>
+        <i class="bi bi-grid fb-icon"></i>
+    </div>
+
+    <div class="fb-right">
+        <div class="fb-circle"><i class="bi bi-grid-3x3-gap"></i></div>
+        <div class="fb-circle"><i class="bi bi-messenger"></i></div>
+        <div class="fb-circle position-relative">
+            <i class="bi bi-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+        </div>
+        <img src="Snapchat-987291340.jpg" class="fb-profile" alt="Profile">
+    </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="fb-layout">
+    <!-- LEFT SIDEBAR -->
+    <div class="fb-sidebar">
+        <div class="fb-side-item">
+            <img src="Snapchat-987291340.jpg" class="fb-side-img" alt="Profile">
+            <span>Huzaifa Ansari</span>
+        </div>
+
+        <div class="fb-side-item active">
+            <i class="bi bi-circle-fill text-primary"></i>
+            <span>Meta AI</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-people-fill text-primary"></i>
+            <span>Friends</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-clock-history text-primary"></i>
+            <span>Memories</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-bookmark-fill text-danger"></i>
+            <span>Saved</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-people text-primary"></i>
+            <span>Groups</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-play-btn-fill text-danger"></i>
+            <span>Reels</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-shop text-primary"></i>
+            <span>Marketplace</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-newspaper text-primary"></i>
+            <span>Feeds</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-calendar-event text-danger"></i>
+            <span>Events</span>
+        </div>
+
+        <div class="fb-side-item">
+            <i class="bi bi-bar-chart-fill text-primary"></i>
+            <span>Ads Manager</span>
+        </div>
+
+        <div class="fb-side-item">
+            <div class="see-more-circle">
+                <i class="bi bi-chevron-down"></i>
+            </div>
+            <span>See more</span>
+        </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="fb-content">
+        <!-- Create Post Box -->
+        <div class="fb-post-box">
+            <div class="fb-post-top">
+                <img src="Snapchat-987291340.jpg" class="fb-avatar" alt="Profile">
+                <input type="text" placeholder="What's on your mind, Huzaifa?">
+            </div>
+
+            <div class="fb-post-actions">
+                <div><i class="bi bi-camera-video-fill text-danger"></i> Live video</div>
+                <div><i class="bi bi-images text-success"></i> Photo/video</div>
+                <div><i class="bi bi-emoji-smile text-warning"></i> Feeling/activity</div>
+            </div>
+        </div>
+
+        <!-- Stories Section -->
+        <div class="fb-stories">
+            <div class="fb-story create-story">
+                <img src="Snapchat-987291340.jpg" alt="Create Story">
+                <div class="story-plus">+</div>
+                <span>Create story</span>
+            </div>
+
+            <div class="fb-story">
+                <img src="https://picsum.photos/200/300?1" alt="Story">
+                <span>Aptech Learning</span>
+            </div>
+
+            <div class="fb-story">
+                <img src="https://picsum.photos/200/300?2" alt="Story">
+                <span>Garena Free Fire</span>
+            </div>
+        </div>
+
+        <!-- Example Post -->
+        <div class="fb-post-card">
+            <div class="fb-post-header">
+                <img src="https://i.pravatar.cc/40?img=12" class="fb-avatar" alt="User">
+                <div>
+                    <strong>English Speaking Practice</strong><br>
+                    <small class="text-muted">Adinda Az-Zahra · 34m</small>
+                </div>
+            </div>
+
+            <div class="fb-post-image">
+                <img src="https://picsum.photos/600/400" alt="Post Image">
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="fb-right-sidebar">
+        <!-- Header -->
+        <div class="fb-contact-header">
+            <span>Contacts</span>
+            <div class="fb-contact-icons">
+                <i class="bi bi-search"></i>
+                <i class="bi bi-three-dots"></i>
+            </div>
+        </div>
+
+        <!-- Contact Item -->
+        <div class="fb-contact-item">
+            <div class="fb-circle">
+                <i class="bi bi-robot"></i>
+            </div>
+            <span>Meta AI</span>
+            <i class="bi bi-patch-check-fill text-primary ms-1"></i>
+        </div>
+
+        <div class="fb-contact-item online">
+            <img src="https://i.pravatar.cc/40?img=1" alt="Contact">
+            <span>Hasan Sheikh</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=2" alt="Contact">
+            <span>Muhammad Hassan</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=3" alt="Contact">
+            <span>Makhdoom Syed Azhar Abbas</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=4" alt="Contact">
+            <span>Yameen Yameen</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=5" alt="Contact">
+            <span>Jawad Ansari</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=6" alt="Contact">
+            <span>Maaz Ansari</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=7" alt="Contact">
+            <span>Abdin Ansari</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=8" alt="Contact">
+            <span>Sajid Ansari</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=9" alt="Contact">
+            <span>Nazim Ansari</span>
+        </div>
+
+        <div class="fb-contact-item">
+            <img src="https://i.pravatar.cc/40?img=10" alt="Contact">
+            <span>Fahad Ansari</span>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
